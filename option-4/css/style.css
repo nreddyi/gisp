@@ -436,12 +436,49 @@ main > article {
   translate: 0 calc((1 - var(--p)) * -20vh);
 }
 
-.slide:first-child img {
-  translate: 0 calc((1 - var(--p)) * -34vh);
-}
-
 .slide:last-child img {
   translate: 0 calc((1 - var(--p)) * -14vh);
+}
+
+.slide .film {
+  --lift: calc((1 - var(--p)) * 9vh);
+  --fh: max((100vw - 2 * var(--x)) * 0.5625, var(--v, 100vh) + var(--lift));
+  position: absolute;
+  left: var(--x);
+  top: 0;
+  width: calc(100% - 2 * var(--x));
+  height: var(--fh);
+  max-width: none;
+  object-fit: cover;
+  pointer-events: none;
+  translate: 0 calc(-1 * var(--lift) - var(--p) * (var(--fh) - 100vh) / 2);
+}
+
+.anim .slide.on img.film {
+  animation: none;
+}
+
+.sound {
+  display: none !important;
+}
+
+.filming .sound {
+  display: grid !important;
+}
+
+.sound .wave,
+.sound.loud .mute {
+  display: none;
+}
+
+.sound.loud .wave {
+  display: block;
+}
+
+.filming .ring circle {
+  animation: none !important;
+  stroke-dashoffset: calc(1 - var(--done, 0));
+  transition: stroke-dashoffset 0.3s linear;
 }
 
 .ctl {
@@ -2387,9 +2424,6 @@ dialog[open] {
   .sun {
     top: 130px;
   }
-  .slide:first-child img {
-    translate: 0 calc((1 - var(--p)) * -22vh);
-  }
   .slide:last-child img {
     translate: 0 0;
   }
@@ -2701,6 +2735,18 @@ dialog[open] {
   .cover,
   .pic {
     border-radius: 26px;
+  }
+}
+
+/* Upright screens: the whole video is shown on an orange background */
+@media (max-aspect-ratio: 11/10) {
+  .slide:first-child {
+    background: linear-gradient(180deg, #ffc163, #ff9a2e);
+  }
+  .slide .film {
+    height: calc(var(--v, 100vh) - 44px * (1 - var(--p)));
+    object-fit: contain;
+    translate: none;
   }
 }
 

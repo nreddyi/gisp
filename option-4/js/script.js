@@ -246,6 +246,65 @@
     return n;
   }
 
+  // The school video in the first slide: plays without sound until the visitor turns it on
+  function reel(v) {
+    var seen = true,
+      wish = false,
+      wait = null,
+      sound = one('.sound', hero),
+      me = { failed: false };
+    function apply() {
+      if (wish && seen) {
+        var p = v.play();
+        if (p)
+          p.catch(function (e) {
+            if (e.name !== 'AbortError') {
+              me.failed = true;
+              me.onfail();
+            }
+          });
+      } else v.pause();
+    }
+    me.set = function (play, here, delay) {
+      clearTimeout(wait);
+      hero.classList.toggle('filming', here);
+      wish = play && here;
+      if (here) wait = setTimeout(apply, delay || 0);
+      else {
+        v.pause();
+        wait = setTimeout(function () {
+          v.currentTime = 0;
+          hero.style.setProperty('--done', 0);
+        }, 1500);
+      }
+    };
+    v.addEventListener('timeupdate', function () {
+      if (v.duration) hero.style.setProperty('--done', v.currentTime / v.duration);
+    });
+    v.addEventListener('ended', function () {
+      me.onend();
+    });
+    one('source:last-of-type', v).addEventListener('error', function () {
+      me.failed = true;
+      me.onfail();
+    });
+    sound.addEventListener('click', function () {
+      v.muted = !v.muted;
+      sound.classList.toggle('loud', !v.muted);
+      sound.setAttribute('aria-label', v.muted ? 'Turn sound on' : 'Turn sound off');
+      if (one('span', sound)) one('span', sound).textContent = v.muted ? 'Sound on' : 'Sound off';
+    });
+    if (window.IntersectionObserver)
+      new IntersectionObserver(
+        function (e) {
+          seen = e[e.length - 1].isIntersecting;
+          apply();
+        },
+        { threshold: 0.12 },
+      ).observe(v.parentNode);
+    return me;
+  }
+
   // Hero slider: zoom through one photo into the next
   var hero = one('.hero'),
     frame = one('.frame');
@@ -258,6 +317,7 @@
       timer = null,
       stopped = calm,
       TIME = 6500;
+    var film = one('video.film', hero) && reel(one('video.film', hero));
     if (!calm)
       all('.big', hero).forEach(function (h) {
         split(h, 'w');
@@ -294,11 +354,13 @@
     };
     var run = function () {
       clearInterval(timer);
-      if (!stopped)
+      var here = film && now === 0;
+      if (film) film.set(!stopped, here);
+      if (!stopped && !(here && !film.failed))
         timer = setInterval(function () {
           if (!document.hidden) {
             go(now + 1);
-            spin();
+            run();
           }
         }, TIME);
       hold.classList.toggle('off', stopped);
@@ -324,6 +386,13 @@
       stopped = !stopped;
       run();
     });
+    if (film) {
+      film.onend = function () {
+        go(now + 1);
+        run();
+      };
+      film.onfail = run;
+    }
     var startX = null;
     frame.addEventListener('pointerdown', function (e) {
       if (!e.target.closest('button')) startX = e.clientX;

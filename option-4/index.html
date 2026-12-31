@@ -81,7 +81,10 @@
           <div class="frame">
             <div class="slides">
               <div class="slide on">
-                <img style="object-position: 74% 100%" draggable="false" src="images/slide-1.webp" alt="" width="2200" height="1352">
+                <img class="film" draggable="false" src="images/school-video.webp" alt="" width="1920" height="1080"><video class="film" muted playsinline preload="metadata" poster="images/school-video.webp" aria-label="Video of life at Geetanjali Olympiad School">
+                  <source src="video/school-video-small.mp4" type="video/mp4" media="(max-width: 760px)">
+                  <source src="video/school-video.mp4" type="video/mp4">
+                </video>
               </div>
               <div class="slide">
                 <img style="object-position: 58% 40%" draggable="false" src="images/slide-2.webp" alt="" width="2200" height="1100" loading="lazy">
@@ -99,6 +102,10 @@
                 </svg></button>
               <p><b>1</b> / 4</p><button type="button" class="next" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" />
+                </svg></button><button class="sound" type="button" aria-label="Turn sound on"><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor" />
+                  <path class="wave" d="M15 9a4 4 0 0 1 0 6M17.6 6.4a8 8 0 0 1 0 11.2" fill="none" stroke="currentColor" stroke-width="2" />
+                  <path class="mute" d="M15.5 9.5l5 5M20.5 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="2" />
                 </svg></button><button class="hold" type="button" aria-label="Pause slides"><svg class="ring" viewBox="0 0 48 48" aria-hidden="true">
                   <circle cx="24" cy="24" r="22" pathLength="1" />
                 </svg></button>

@@ -41,7 +41,13 @@
       <section class="hero" aria-roledescription="carousel" aria-label="Highlights">
         <div class="stage-photo">
           <div class="slide on">
-            <img style="object-position: 74% 100%" draggable="false" src="images/slide-1.webp" alt="" width="2200" height="1352">
+            <img class="film" draggable="false" src="images/school-video.webp" alt="" width="1920" height="1080"><video class="film" muted playsinline preload="metadata" poster="images/school-video.webp" aria-label="Video of life at Geetanjali Olympiad School">
+              <source src="video/school-video-small.mp4" type="video/mp4" media="(max-width: 760px)">
+              <source src="video/school-video.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="slide">
+            <img style="object-position: 74% 100%" draggable="false" src="images/slide-1.webp" alt="" width="2200" height="1352" loading="lazy">
           </div>
           <div class="slide">
             <img style="object-position: 58% 40%" draggable="false" src="images/slide-2.webp" alt="" width="2200" height="1100" loading="lazy">
@@ -55,17 +61,26 @@
         </div>
         <div class="over">
           <div class="words">
-            <div class="word on" role="group" aria-roledescription="slide" aria-label="1 of 4">
+            <div class="word on film-word" role="group" aria-roledescription="slide" aria-label="1 of 5">
               <div>
                 <p>Admission Open (2027-2028)</p>
-                <h1 class="big">Where Futures Are Brightly Lit</h1>
+                <h1 class="big">Geetanjali Olympiad School, Puppalaguda</h1>
+              </div>
+              <div>
+                <p class="acts"><a class="btn" href="admissions.html">Admissions</a><a class="txt" href="contact-us.html">Contact Us</a></p>
+              </div>
+            </div>
+            <div class="word" role="group" aria-roledescription="slide" aria-label="2 of 5">
+              <div>
+                <p>Admission Open (2027-2028)</p>
+                <h2 class="big">Where Futures Are Brightly Lit</h2>
               </div>
               <div>
                 <p>Offering world-class education in the heart of Hyderabad.</p>
                 <p class="acts"><a class="btn" href="about-us.html">Visit Our School</a><a class="txt" href="contact-us.html">Contact Us</a></p>
               </div>
             </div>
-            <div class="word" role="group" aria-roledescription="slide" aria-label="2 of 4">
+            <div class="word" role="group" aria-roledescription="slide" aria-label="3 of 5">
               <div>
                 <p>Admission Open (2027-2028)</p>
                 <h2 class="big">Education Beyond Boundaries</h2>
@@ -75,7 +90,7 @@
                 <p class="acts"><a class="btn" href="about-us.html">Visit Our School</a><a class="txt" href="contact-us.html">Contact Us</a></p>
               </div>
             </div>
-            <div class="word" role="group" aria-roledescription="slide" aria-label="3 of 4">
+            <div class="word" role="group" aria-roledescription="slide" aria-label="4 of 5">
               <div>
                 <p>Built for Excellence, Designed for the Future</p>
                 <h2 class="big">A Campus That Inspires Learning</h2>
@@ -84,7 +99,7 @@
                 <p class="acts"><a class="btn" href="#campus">See the campus</a></p>
               </div>
             </div>
-            <div class="word" role="group" aria-roledescription="slide" aria-label="4 of 4">
+            <div class="word" role="group" aria-roledescription="slide" aria-label="5 of 5">
               <div>
                 <p>Message From the School</p>
                 <h2 class="big">Grand Investiture Ceremony on 8th August</h2>
@@ -96,7 +111,8 @@
             </div>
           </div>
           <div class="tabs">
-            <button type="button" class="tab" aria-pressed="true"><i></i>Bright futures</button><button type="button" class="tab" aria-pressed="false"><i></i>Dream big</button><button type="button" class="tab" aria-pressed="false"><i></i>Our campus</button><button type="button" class="tab" aria-pressed="false"><i></i>Leadership</button><button class="hold" type="button">Pause</button>
+            <button type="button" class="tab" aria-pressed="true"><i></i>School video</button><button type="button" class="tab" aria-pressed="false"><i></i>Bright futures</button><button type="button" class="tab" aria-pressed="false"><i></i>Dream big</button><button type="button" class="tab" aria-pressed="false"><i></i>Our campus</button><button type="button" class="tab" aria-pressed="false"><i></i>Leadership</button>
+            <p class="keys"><button class="sound" type="button" aria-label="Turn sound on"><span>Sound on</span></button><button class="hold" type="button">Pause</button></p>
           </div>
         </div>
         <a class="dot" href="#welcome" aria-label="Scroll down"><svg viewBox="0 0 24 24" aria-hidden="true">
